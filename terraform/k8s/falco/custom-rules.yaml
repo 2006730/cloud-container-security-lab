@@ -1,0 +1,11 @@
+mkdir -p falco
+cat << 'EOF' > falco/custom-rules.yaml
+- rule: Shell Spawned in Container
+  desc: Detect a shell inside a container
+  condition: >
+    container and proc.name in (bash, sh, zsh, ash)
+  output: >
+    Shell spawned in container (user=%user.name container=%container.name shell=%proc.name parent=%proc.pname)
+  priority: WARNING
+  tags: [container, shell, mitre_execution]
+EOF
