@@ -5,7 +5,7 @@ FROM python:3.11-slim
 RUN useradd -m appuser
 
 WORKDIR /app
-COPY app/app.py .
+COPY app.py .
 
 # Switch to non-root user before running the app
 USER appuser
