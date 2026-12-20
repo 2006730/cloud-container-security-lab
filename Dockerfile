@@ -4,7 +4,7 @@ FROM python:3.11-slim
 # Create a non-root user for least privilege
 RUN useradd -m appuser
 
-WORKDIR /app
+WORKDIR app
 COPY app.py .
 
 # Switch to non-root user before running the app
